@@ -1,3 +1,23 @@
+> 👤 **Portföy notu — Nasrulla Emin.** Bu proje, Turkcell "Geleceği Yazanlar" Bootcamp'inde **3 kişilik ekiple** geliştirilen bir takım çalışmasıdır. Bu repo kişisel portföy kopyamdır (orijinal takım teslimi: [ayminacakir/turkcell-telco-crm-microservices](https://github.com/ayminacakir/turkcell-telco-crm-microservices)). Aşağıda **başlıca katkılarım** yer alır.
+
+**🧩 Sorumlu olduğum mikroservisler**
+- **product-catalog-service** — tarife/addon kataloğu, **tarife versiyonlama** (fiyat/özellik geçmişi), **HYBRID** tarife tipi + hedef segment, **Redis cache** (cache-aside), pagination, ADMIN fiyat güncelleme
+- **notification-service** — **şablon tabanlı** SMS/e-posta/push bildirim; tüm event'leri tüketip (payment.completed, subscription.activated, quota.*, invoice.generated, ticket.*) doğru şablonla bildirim üretme; şablon seed migration'ları
+- **ticket-service** — destek talebi yönetimi, **SLA takibi**, önceliğe göre **otomatik ekip atama**, yorum akışı, admin "tüm talepler" ucu
+
+**🖥️ Web arayüzü (uçtan uca, gerçek API'ye bağlı — mock değil)**
+- **Müşteri Portalı** — telefon/ad ile giriş, **canlı kota çubukları**, paket değiştirince **gerçek kota güncelleme**, kullanım (CDR) tarih aralığı sorgusu, faturalar + **PDF** + ÖİV/KDV detayı, talep oluşturma (kategori/öncelik), profil düzenleme, mağaza/dijital ürünler, kota %20 altına düşünce **otomatik paket önerisi**
+- **Operasyon Konsolu (Admin)** — dashboard, müşteriler, ürünler, siparişler, faturalama, **Ticket Center** (otomatik ekip atama + işleme al/çöz), **Monitoring** (gerçek /ops/health), **Logs**, **Alarm & Incident merkezi** (servis DOWN olunca otomatik incident açma/çözme)
+
+**🔒 Altyapı & ortak katkılar**
+- Kendi 3 servisime **JWT resource-server** (OAuth2 / Keycloak)
+- Event tüketicilerinde **idempotency** (processed_events)
+- Gateway **/ops/health** sağlık aggregatörü
+- Arayüzü besleyen backend uçları: tarife değiştirme, kota reset, tüm talepler/müşteriler/siparişler listeleri
+- **Kabul testleri** (3 senaryo uçtan uca) ve **dokümantasyon**: README, SUNUM, PROJE_RAPORU (sistem mimarisi + sekans diyagramları + grafikler + arayüz ekran görüntüleri)
+
+---
+
 <div align="center">
 
 # 📡 Turkcell Telco CRM Microservices
